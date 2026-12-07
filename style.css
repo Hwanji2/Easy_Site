@@ -585,6 +585,7 @@ nav.dimmed { opacity: 0.86; }
 .project-card-music {
   grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
 }
+.project-card-music .project-copy { align-self: start; }
 .project-video-short {
   width: 100%;
   max-width: 260px;
