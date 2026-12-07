@@ -576,6 +576,11 @@ nav.dimmed { opacity: 0.86; }
 .project-copy p { max-width: 46em; }
 .project-video { align-self: center; }
 
+/* 영상이 붙는 프로젝트 카드: 카드 안쪽 프레임 + 하단 태그 */
+.project-card-video { gap: 12px; }
+.project-thumb { margin-bottom: 2px; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+
 /* =============== 소개 =============== */
 .about-lead {
   max-width: 46em;
