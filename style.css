@@ -583,11 +583,11 @@ nav.dimmed { opacity: 0.86; }
 
 /* 세로 쇼츠 플레이어: 카드 안에서 세로 화면 비율 유지 */
 .project-card-music {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
 }
 .project-video-short {
   width: 100%;
-  max-width: 300px;
+  max-width: 260px;
   aspect-ratio: 9 / 16;
   justify-self: center;
   align-self: center;
