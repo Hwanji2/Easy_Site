@@ -247,11 +247,20 @@ body.light .btn-primary { background: var(--text-strong); color: #fff; }
 .hero-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: 8px;
   font-size: 13px;
   color: var(--muted);
 }
-.hero-badges li { display: flex; align-items: center; gap: 8px; }
+.hero-badges li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  white-space: nowrap;
+}
 .hero-badges strong { color: var(--gold); }
 .badge-year {
   font-family: 'Press Start 2P', monospace;
