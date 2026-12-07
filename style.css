@@ -400,6 +400,15 @@ nav.dimmed { opacity: 0.86; }
   object-fit: cover;
   aspect-ratio: 4 / 3;
 }
+/* 대표 카드 왼쪽을 영상으로 채울 때: 16:9 플레이어가 칸 전체를 채움 */
+.case-media-video { min-height: 0; background: #000; }
+.case-media-video .video-embed {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
 .case-body {
   display: flex;
   flex-direction: column;
@@ -829,6 +838,7 @@ footer {
   .hero-title { font-size: clamp(56px, 18vw, 96px); }
   .case, .case-featured { grid-template-columns: 1fr; }
   .case-media { min-height: 220px; }
+  .case-media-video { min-height: 0; aspect-ratio: 16 / 9; }
   .case-grid { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; }
   .project-grid { grid-template-columns: 1fr; }
