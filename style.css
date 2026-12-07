@@ -55,6 +55,8 @@ body {
   font-weight: 400;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   overflow-x: hidden;
 }
 
@@ -671,14 +673,17 @@ nav.dimmed { opacity: 0.86; }
   white-space: nowrap;
 }
 
-.stack-grid { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 22px; }
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 24px;
+  padding-top: 24px;
+}
 .stack-grid li {
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
   color: var(--text);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
 .about-details {
@@ -768,6 +773,7 @@ footer {
 
 @media (max-width: 640px) {
   .about-details { grid-template-columns: 1fr; gap: 32px; }
+  .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-card-music { padding: 22px; }
 }
 
