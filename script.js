@@ -21,13 +21,12 @@ const themeToggle = document.getElementById('themeToggle');
 const hour = new Date().getHours();
 const isNight = hour >= 18 || hour < 6;
 document.body.classList.add(isNight ? 'dark' : 'light');
-themeToggle.textContent = isNight ? '🌙' : '☀️';
+themeToggle.textContent = '◐';
 
 // 테마 토글
 themeToggle.addEventListener('click', () => {
   document.body.classList.toggle('dark');
   document.body.classList.toggle('light');
-  themeToggle.textContent = document.body.classList.contains('dark') ? '🌙' : '☀️';
 });
 
 // 진행도 바

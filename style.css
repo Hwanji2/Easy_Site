@@ -11,6 +11,7 @@
   --surface-2: #1c1c1c;
   --line: rgba(255, 255, 255, 0.12);
   --line-strong: rgba(255, 255, 255, 0.32);
+  --texture: rgba(255, 255, 255, 0.07);
   --text: #e8e8e8;
   --text-strong: #ffffff;
   --muted: #9b9b9b;
@@ -36,6 +37,7 @@ body.light {
   --surface-2: #f1f1f1;
   --line: rgba(0, 0, 0, 0.14);
   --line-strong: rgba(0, 0, 0, 0.4);
+  --texture: rgba(0, 0, 0, 0.07);
   --text: #181818;
   --text-strong: #000000;
   --muted: #5c5c5c;
@@ -153,10 +155,11 @@ nav.dimmed { opacity: 0.86; }
 
 .theme-toggle {
   cursor: pointer;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1;
-  padding: 6px;
+  padding: 4px 6px;
   border-radius: 999px;
+  color: var(--text-strong);
   transition: background 0.2s ease;
 }
 .theme-toggle:hover { background: var(--surface-2); }
@@ -477,7 +480,7 @@ nav.dimmed { opacity: 0.86; }
 }
 .panel-otl {
   background:
-    repeating-linear-gradient(135deg, transparent 0 20px, var(--line) 20px 21px),
+    repeating-linear-gradient(135deg, transparent 0 20px, var(--texture) 20px 21px),
     var(--bg-soft);
 }
 .panel-word {
