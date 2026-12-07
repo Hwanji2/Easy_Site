@@ -75,27 +75,35 @@ const startSquare = document.getElementById('startSquare');
 const startArea = document.getElementById('startArea');
 if (startSquare) {
   let cancelled = false;
-  const develop = document.getElementById('develop');
-  const cells = document.querySelectorAll('#develop .skill-table th, #develop .skill-table td');
+  let paused = false;
+  let started = false;
   function sleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
   async function animateSquare(){
     let dir = 1, pos = 0;
     await sleep(1000);
     while(!cancelled){
       const limit = startArea.clientWidth - 20;
-      pos += dir;
-      if(pos >= limit || pos <= 0){
-        dir *= -1;
-        pos = Math.max(0, Math.min(limit, pos));
-        await sleep(300 + Math.random()*700);
+      if (!paused) {
+        pos += dir;
+        if(pos >= limit || pos <= 0){
+          dir *= -1;
+          pos = Math.max(0, Math.min(limit, pos));
+          await sleep(300 + Math.random()*700);
+        }
+        startSquare.style.left = pos + 'px';
       }
-      startSquare.style.left = pos + 'px';
       await sleep(16);
     }
   }
   animateSquare();
 
-  startSquare.addEventListener('click', () => {
+  // 마우스를 올리면 네모가 멈추고, 영역 아무 곳이나 눌러도 게임이 시작된다
+  startArea.addEventListener('pointerenter', () => { paused = true; });
+  startArea.addEventListener('pointerleave', () => { paused = false; });
+
+  function startGame() {
+    if (started) return;
+    started = true;
     cancelled = true;
     const game = document.getElementById('game');
     const canvas = document.getElementById('gameCanvas');
@@ -118,7 +126,9 @@ if (startSquare) {
       }, 500);
     }
     restartGame();
-  });
+  }
+  startSquare.addEventListener('click', startGame);
+  startArea.addEventListener('click', startGame);
 }
 
 // 기획 페이지 넘기기
@@ -632,6 +642,11 @@ if (document.getElementById('gameCanvas')) {
 
   const keys = {};
   document.addEventListener('keydown', e => {
+    const gameActive = document.getElementById('game');
+    if (gameActive && gameActive.classList.contains('active') &&
+        ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+      e.preventDefault();
+    }
     keys[e.code] = true;
     if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
       shiftDown = true;
