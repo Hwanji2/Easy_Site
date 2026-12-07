@@ -53,20 +53,22 @@ function updateNavOpacity() {
 window.addEventListener('scroll', updateNavOpacity);
 window.addEventListener('load', updateNavOpacity);
 
-// 검색 기능
+// 검색 기능 (검색창이 있는 경우에만)
 const searchInput = document.getElementById('searchInput');
-searchInput.addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') {
-    const keyword = this.value.toLowerCase();
-    const allText = document.querySelectorAll('body *:not(script):not(style):not(input):not(nav):not(.progress-bar)');
-    for (const el of allText) {
-      if (el.textContent.toLowerCase().includes(keyword) && keyword.length > 0) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        break;
+if (searchInput) {
+  searchInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      const keyword = this.value.toLowerCase();
+      const allText = document.querySelectorAll('body *:not(script):not(style):not(input):not(nav):not(.progress-bar)');
+      for (const el of allText) {
+        if (el.textContent.toLowerCase().includes(keyword) && keyword.length > 0) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          break;
+        }
       }
     }
-  }
-});
+  });
+}
 
 // 게임 시작 네모
 const startSquare = document.getElementById('startSquare');
@@ -970,120 +972,3 @@ if (document.getElementById('gameCanvas')) {
   if (restartBtn) restartBtn.addEventListener('click', restartGame);
 
 }
-
-// 오디오 재생
-const audio = document.getElementById('audio');
-if (audio) {
-  const playBtn = document.getElementById('playPause');
-  const prevBtn = document.getElementById('prevTrack');
-  const nextBtn = document.getElementById('nextTrack');
-  const bar = document.querySelector('.progress-bar-audio');
-  const progress = bar.querySelector('.progress');
-  const waveform = document.getElementById('waveform');
-  const waveCtx = waveform ? waveform.getContext('2d') : null;
-  const list = document.querySelectorAll('.playlist li');
-  const tracks = Array.from(list).map(li => li.dataset.src);
-  const imgs = Array.from(list).map(li => li.dataset.img);
-  const albumImg = document.getElementById('albumArt');
-  let trackIndex = 0;
-  function load(i) {
-    trackIndex = (i + tracks.length) % tracks.length;
-    audio.src = tracks[trackIndex];
-    list.forEach(li => li.classList.remove('active'));
-    list[trackIndex].classList.add('active');
-    if (albumImg) albumImg.src = imgs[trackIndex];
-    if (!audio.paused) audio.play();
-  }
-  list.forEach((li, idx) => li.addEventListener('click', () => load(idx)));
-
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const source = ctx.createMediaElementSource(audio);
-  const analyser = ctx.createAnalyser();
-  analyser.fftSize = 256;
-  const merger = ctx.createChannelMerger(2);
-  const gainL = ctx.createGain();
-  const gainR = ctx.createGain();
-  const gainMaster = ctx.createGain();
-  source.connect(analyser);
-  analyser.connect(gainL).connect(merger, 0, 0);
-  analyser.connect(gainR).connect(merger, 0, 1);
-  merger.connect(gainMaster).connect(ctx.destination);
-
-  function drawWave() {
-    if (!waveCtx || !waveform) return;
-    requestAnimationFrame(drawWave);
-    const bufferLength = analyser.fftSize;
-    const data = new Uint8Array(bufferLength);
-    analyser.getByteTimeDomainData(data);
-    waveCtx.clearRect(0, 0, waveform.width, waveform.height);
-    waveCtx.strokeStyle = '#4caf50';
-    waveCtx.beginPath();
-    for (let i = 0; i < bufferLength; i++) {
-      const x = i / bufferLength * waveform.width;
-      const y = (1 - data[i] / 255) * waveform.height;
-      if (i === 0) waveCtx.moveTo(x, y);
-      else waveCtx.lineTo(x, y);
-    }
-    waveCtx.stroke();
-  }
-  drawWave();
-
-  playBtn.addEventListener('click', () => {
-    if (audio.paused) { audio.play(); playBtn.textContent = '⏸'; }
-    else { audio.pause(); playBtn.textContent = '▶'; }
-  });
-  prevBtn.addEventListener('click', () => load(trackIndex - 1));
-  nextBtn.addEventListener('click', () => load(trackIndex + 1));
-  audio.addEventListener('timeupdate', () => {
-    progress.style.width = (audio.currentTime / audio.duration * 100) + '%';
-  });
-  bar.addEventListener('click', e => {
-    const rect = bar.getBoundingClientRect();
-    const pct = (e.clientX - rect.left) / rect.width;
-    audio.currentTime = pct * audio.duration;
-  });
-
-  const volToggle = document.getElementById('volToggle');
-  const volLeft = document.getElementById('volLeft');
-  const volRight = document.getElementById('volRight');
-  const volLeftRange = document.getElementById('volumeLeft');
-  const volRightRange = document.getElementById('volumeRight');
-  const volMasterRange = document.getElementById('volumeMaster');
-  if (volToggle) {
-    volToggle.addEventListener('click', () => {
-      volLeft.classList.toggle('open');
-      volRight.classList.toggle('open');
-    });
-  }
-  if (volLeftRange) {
-    volLeftRange.addEventListener('input', () => {
-      gainL.gain.value = parseFloat(volLeftRange.value);
-    });
-  }
-  if (volRightRange) {
-    volRightRange.addEventListener('input', () => {
-      gainR.gain.value = parseFloat(volRightRange.value);
-    });
-  }
-  if (volMasterRange) {
-    volMasterRange.addEventListener('input', () => {
-      gainMaster.gain.value = parseFloat(volMasterRange.value);
-    });
-  }
-
-
-  const soundSection = document.getElementById('sound');
-  let soundVisible = false;
-  if (soundSection) {
-    const obs = new IntersectionObserver(e => { soundVisible = e[0].isIntersecting; }, { threshold: 0.5 });
-    obs.observe(soundSection);
-  }
-  document.addEventListener('keydown', e => {
-    if (!soundVisible) return;
-    if (e.code === 'ArrowRight') { load(trackIndex + 1); }
-    else if (e.code === 'ArrowLeft') { load(trackIndex - 1); }
-  });
-  load(0);
-}
-
-
