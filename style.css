@@ -1,5 +1,6 @@
 /* =========================================================
    이지환 포트폴리오 — 2026 리뉴얼
+   포인트 컬러: 빨 · 주 · 노 · 초 (red / orange / yellow / green)
    ========================================================= */
 
 :root {
@@ -11,10 +12,22 @@
   --text: #e9ecf3;
   --text-strong: #ffffff;
   --muted: #98a1b4;
-  --accent: #6f9bff;
-  --accent-soft: rgba(111, 155, 255, 0.14);
-  --gold: #ffcf5c;
-  --warm: #ffb454;
+
+  /* 빨주노초 */
+  --red: #ff3b30;
+  --orange: #ff8a1e;
+  --yellow: #ffd60a;
+  --green: #2ed573;
+  --red-soft: rgba(255, 59, 48, 0.13);
+  --orange-soft: rgba(255, 138, 30, 0.13);
+  --yellow-soft: rgba(255, 214, 10, 0.13);
+  --green-soft: rgba(46, 213, 115, 0.13);
+  --yellow-bright: #ffd60a;
+  --red-bright: #ff3b30;
+
+  --accent: var(--red);
+  --accent-soft: var(--red-soft);
+  --gold: var(--yellow);
   --radius: 18px;
   --radius-sm: 12px;
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
@@ -31,12 +44,20 @@ body.light {
   --text: #1a1d26;
   --text-strong: #0b0d12;
   --muted: #5d6577;
-  --accent: #2f62d8;
-  --accent-soft: rgba(47, 98, 216, 0.1);
-  --gold: #b8860b;
-  --warm: #c2701a;
+  --red: #d61f14;
+  --orange: #bf5600;
+  --yellow: #96690a;
+  --green: #147d3f;
+  --gold: #96690a;
   --shadow: 0 20px 50px rgba(20, 25, 40, 0.12);
 }
+
+/* 섹션별 포인트 컬러 */
+#work { --accent: var(--red); --accent-soft: var(--red-soft); }
+#projects { --accent: var(--orange); --accent-soft: var(--orange-soft); }
+#about { --accent: var(--green); --accent-soft: var(--green-soft); }
+#play { --accent: var(--yellow); --accent-soft: var(--yellow-soft); }
+#contact { --accent: var(--red); --accent-soft: var(--red-soft); }
 
 * { box-sizing: border-box; }
 
@@ -60,8 +81,9 @@ h1, h2, h3 { line-height: 1.25; margin: 0; color: var(--text-strong); }
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.9em;
-  background: var(--accent-soft);
-  padding: 1px 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 0 5px;
   border-radius: 6px;
 }
 
@@ -84,7 +106,7 @@ code {
   height: 3px;
   width: 0;
   z-index: 100;
-  background: linear-gradient(90deg, var(--accent), var(--warm));
+  background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green));
 }
 
 /* =============== 내비게이션 =============== */
@@ -122,8 +144,31 @@ nav.dimmed { opacity: 0.86; }
   font-size: 14px;
   color: var(--muted);
 }
-.nav-right a { transition: color 0.2s ease; }
+.nav-right a {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-right a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nav-accent, var(--red));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s ease;
+}
 .nav-right a:hover { color: var(--text-strong); }
+.nav-right a:hover::after,
+.nav-right a:focus-visible::after { transform: scaleX(1); }
+.nav-right a[href="#work"] { --nav-accent: var(--red); }
+.nav-right a[href="#projects"] { --nav-accent: var(--orange); }
+.nav-right a[href="#about"] { --nav-accent: var(--green); }
+.nav-right a[href="#play"] { --nav-accent: var(--yellow); }
+.nav-right a[href="#contact"] { --nav-accent: var(--red); }
 
 .theme-toggle {
   cursor: pointer;
@@ -133,7 +178,7 @@ nav.dimmed { opacity: 0.86; }
   border-radius: 999px;
   transition: background 0.2s ease;
 }
-.theme-toggle:hover { background: var(--accent-soft); }
+.theme-toggle:hover { background: var(--surface-2); }
 
 /* =============== 히어로 =============== */
 .hero {
@@ -156,17 +201,6 @@ nav.dimmed { opacity: 0.86; }
   -webkit-mask-image: radial-gradient(circle at 60% 40%, rgba(0, 0, 0, 0.7), transparent 70%);
   pointer-events: none;
 }
-.hero::after {
-  content: '';
-  position: absolute;
-  width: 620px;
-  height: 620px;
-  right: -160px;
-  top: -120px;
-  background: radial-gradient(circle, var(--accent-soft), transparent 65%);
-  pointer-events: none;
-}
-
 .hero-inner {
   position: relative;
   z-index: 1;
@@ -202,7 +236,7 @@ nav.dimmed { opacity: 0.86; }
   margin: 6px 0 20px;
   font-size: clamp(18px, 2.4vw, 24px);
   font-weight: 700;
-  background: linear-gradient(90deg, var(--accent), var(--warm));
+  background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -242,7 +276,7 @@ nav.dimmed { opacity: 0.86; }
 }
 body.light .btn-primary { background: var(--text-strong); color: #fff; }
 .btn-ghost { background: transparent; color: var(--text); }
-.btn-ghost:hover { border-color: var(--accent); color: var(--text-strong); }
+.btn-ghost:hover { border-color: var(--red); color: var(--text-strong); }
 
 .hero-badges {
   display: flex;
@@ -446,15 +480,15 @@ body.light .btn-primary { background: var(--text-strong); color: #fff; }
 }
 .panel-warp {
   background:
-    repeating-linear-gradient(90deg, rgba(111, 155, 255, 0.16) 0 1px, transparent 1px 34px),
-    repeating-linear-gradient(0deg, rgba(111, 155, 255, 0.16) 0 1px, transparent 1px 34px),
-    radial-gradient(circle at 70% 30%, rgba(111, 155, 255, 0.28), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255, 59, 48, 0.15) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(0deg, rgba(255, 59, 48, 0.15) 0 1px, transparent 1px 34px),
+    radial-gradient(circle at 70% 30%, rgba(255, 59, 48, 0.22), transparent 60%),
     var(--bg-soft);
 }
 .panel-otl {
   background:
-    radial-gradient(circle at 30% 20%, rgba(255, 180, 84, 0.22), transparent 55%),
-    radial-gradient(circle at 80% 80%, rgba(111, 155, 255, 0.22), transparent 55%),
+    radial-gradient(circle at 30% 20%, rgba(255, 138, 30, 0.2), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(46, 213, 115, 0.18), transparent 55%),
     var(--bg-soft);
 }
 .panel-word {
@@ -510,6 +544,8 @@ body.light .btn-primary { background: var(--text-strong); color: #fff; }
   font-size: 14px;
   font-weight: 300;
 }
+.project-card-wide { grid-column: 1 / -1; }
+.project-card-wide p { max-width: 60em; }
 .project-link {
   font-size: 13px;
   font-weight: 500;
@@ -569,7 +605,7 @@ body.light .btn-primary { background: var(--text-strong); color: #fff; }
   inset: 0 auto 0 0;
   width: var(--w, 40%);
   border-radius: 99px;
-  background: linear-gradient(90deg, var(--accent), var(--warm));
+  background: var(--accent);
 }
 .skill-bar[data-level="1"] { --w: 20%; }
 .skill-bar[data-level="2"] { --w: 40%; }
@@ -599,13 +635,12 @@ body.light .btn-primary { background: var(--text-strong); color: #fff; }
   height: 20px;
   border-radius: 5px;
   background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
   cursor: pointer;
-  animation: pulse 1.6s ease-in-out infinite;
+  animation: pulse 1.8s ease-out infinite;
 }
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 0 6px var(--accent); }
-  50% { box-shadow: 0 0 18px var(--accent); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
 }
 
 .dev-content { display: none; margin-top: 24px; }
@@ -635,7 +670,7 @@ body.light .btn-primary { background: var(--text-strong); color: #fff; }
   overflow: hidden;
 }
 #gameCanvas {
-  background: radial-gradient(#0b1020, #000);
+  background: radial-gradient(#0b0b0e, #000);
   border: 1px solid var(--accent);
   border-radius: 10px;
   font-family: 'Press Start 2P', monospace;
@@ -648,7 +683,7 @@ body.light .btn-primary { background: var(--text-strong); color: #fff; }
   transition: transform 0.5s ease, opacity 0.5s ease, height 0.2s ease;
 }
 #gameCanvas.collapsed { transform: rotateX(25deg) scale(0.1); opacity: 0; }
-body.light #gameCanvas { background: radial-gradient(#eef, #ccc); }
+body.light #gameCanvas { background: radial-gradient(#f4f4ef, #d8d8d2); }
 #gameCanvas.shake { animation: shake 0.3s linear; }
 @keyframes shake {
   0%, 100% { transform: rotateX(25deg) translateX(0); }
@@ -682,13 +717,13 @@ body.light #gameCanvas { background: radial-gradient(#eef, #ccc); }
 .heart-container { display: flex; gap: 4px; pointer-events: none; font-size: 18px; }
 .heart {
   transition: transform 0.3s, opacity 0.3s;
-  color: #4d8dff;
-  filter: drop-shadow(0 0 4px #4d8dff);
+  color: var(--red-bright, #ff3b30);
+  filter: drop-shadow(0 0 3px rgba(255, 59, 48, 0.45));
 }
 .heart-container.low .heart { animation: heart-glow 1s infinite; }
 @keyframes heart-glow {
-  0% { filter: drop-shadow(0 0 2px #4d8dff); opacity: 0.5; }
-  100% { filter: drop-shadow(0 0 8px #4d8dff); opacity: 1; }
+  0% { filter: drop-shadow(0 0 2px rgba(255, 59, 48, 0.4)); opacity: 0.5; }
+  100% { filter: drop-shadow(0 0 8px rgba(255, 59, 48, 0.8)); opacity: 1; }
 }
 .heart.fall { animation: heart-fall 0.6s forwards; }
 @keyframes heart-fall { to { transform: translateY(20px); opacity: 0; } }
@@ -712,8 +747,8 @@ body.light #gameCanvas { background: radial-gradient(#eef, #ccc); }
   font-family: 'Press Start 2P', monospace;
   font-size: 10px;
   background: #111;
-  color: #9dbaff;
-  border: 2px solid #9dbaff;
+  color: var(--yellow-bright);
+  border: 2px solid var(--yellow-bright);
   border-radius: 6px;
   cursor: pointer;
 }
@@ -752,6 +787,11 @@ body.light #gameCanvas { background: radial-gradient(#eef, #ccc); }
   transform: translateY(-3px);
   border-color: var(--accent);
 }
+.contact-grid a:nth-child(1) { --accent: var(--red); --accent-soft: var(--red-soft); }
+.contact-grid a:nth-child(2) { --accent: var(--orange); --accent-soft: var(--orange-soft); }
+.contact-grid a:nth-child(3) { --accent: var(--yellow); --accent-soft: var(--yellow-soft); }
+.contact-grid a:nth-child(4) { --accent: var(--green); --accent-soft: var(--green-soft); }
+.contact-grid a:nth-child(5) { --accent: var(--red); --accent-soft: var(--red-soft); }
 .contact-label {
   font-family: 'Press Start 2P', monospace;
   font-size: 9px;
