@@ -478,38 +478,6 @@ nav.dimmed { opacity: 0.86; }
   gap: 20px;
 }
 
-.case-panel {
-  aspect-ratio: 16 / 9;
-  min-height: 180px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-}
-.panel-otl,
-.panel-astra,
-.panel-dragon {
-  background:
-    repeating-linear-gradient(135deg, transparent 0 20px, var(--texture) 20px 21px),
-    var(--bg-soft);
-}
-.panel-word {
-  font-family: 'Press Start 2P', monospace;
-  font-size: clamp(22px, 3.2vw, 32px);
-  color: var(--text-strong);
-  letter-spacing: 0.04em;
-}
-.panel-note {
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 /* 카드 안쪽 영상: 카드 모서리에 맞춘 프레임 */
 .case-video {
   border: 0;
@@ -581,17 +549,45 @@ nav.dimmed { opacity: 0.86; }
 .project-copy p { max-width: 46em; }
 .project-video { align-self: center; }
 
-/* 세로 쇼츠 플레이어: 카드 안에서 세로 화면 비율 유지 */
+/* 사운드 카드: 16:9 Renaissance 플레이어 + ASTRABREW 참여 기록 */
 .project-card-music {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  column-gap: clamp(24px, 3.4vw, 40px);
 }
-.project-video-short {
-  width: 100%;
-  max-width: 260px;
-  aspect-ratio: 9 / 16;
-  justify-self: center;
-  align-self: center;
+.project-card-music .project-video { width: 100%; }
+.music-credit {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
 }
+.project-copy .music-credit-head {
+  flex: none;
+  margin: 0 0 6px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--text-strong);
+  text-transform: uppercase;
+}
+.music-facts {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+}
+.music-facts li::before { content: '· '; color: var(--text-strong); }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.project-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-strong);
+  border-bottom: 1px solid transparent;
+}
+.project-links a:hover { border-color: var(--text-strong); }
 
 /* 영상이 붙는 프로젝트 카드: 카드 안쪽 프레임 + 하단 태그 */
 .project-card-video { gap: 12px; }
