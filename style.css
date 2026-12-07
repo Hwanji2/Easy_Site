@@ -241,6 +241,10 @@ nav.dimmed { opacity: 0.86; }
   background-clip: text;
   color: transparent;
 }
+body.light .hero-tagline {
+  background: none;
+  color: var(--text-strong);
+}
 
 .hero-desc {
   margin: 0 0 28px;
